@@ -4,8 +4,10 @@ Welcome to the DHIS 2 wiki pages.
 
 The `dhis2-core` repository contains the following branches.
 
-- **Master**: The `master` represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
-
+- **Master**: The `master` branch represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
+- **Stable release branches**: Each stable release has a stable release branch. The stable release branches are the basis for the regular DHIS 2 releases, such as 2.23, 2.24 and so on. These branches receives bug-fixes and tweaks which are cherry-picked from master. An example of a stable release branch is `2.24`. 
+- **Feature branches**: Feature branches contains individual features. An example of feature branch could be `analytics-identifier-schemes`.
+- **Maintenance branches**: Maintenance branches is owned by individual developers and contains tweakes and minor fixes. An example of a feature branch could be `lars-dhis2-core`.
 
 ## Development workflow
 
