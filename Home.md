@@ -33,7 +33,7 @@ The `dhis2-core` repository contains the following branches.
 - Switch to branch: `git checkout soft-deletes`
 - Add changes for later commit: `git add -A` or `git add {name-of-file-or-dir}`
 - Push repository or changes to Github: `git push origin soft-deletes`
-- Switch to master: `git checkout master`
+- Switch to master branch: `git checkout master`
 
 ### Back-port of fixes to stable branches
 
