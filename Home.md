@@ -4,7 +4,7 @@ Welcome to the DHIS 2 wiki pages.
 
 The `dhis2-core` repository contains the following branches.
 
-- *Master*: The `master` represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
+- **Master**: The `master` represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
 
 
 ## Development workflow
@@ -21,7 +21,7 @@ The `dhis2-core` repository contains the following branches.
 
 6. Optionally, request peer review of your pull request from another core developer.
 
-7. Merge the pull request into master. For feature branches, do a _squash merge_, where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
+7. Merge the pull request into master. For feature branches, do a *squash merge*, where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
 
 ### Back-port of fixes to stable branches
 
