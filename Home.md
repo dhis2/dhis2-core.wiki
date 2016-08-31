@@ -29,7 +29,7 @@ The `dhis2-core` repository contains the following branches.
 
 - View all local branches: `git branch`
 - Pull remote changes into local branch: `git pull`
-- Create local branch called soft-deletes: `git branch soft-deletes`
+- Create local branch e.g. soft-deletes: `git branch soft-deletes`
 - Switch to branch: `git checkout soft-deletes`
 - Add changes for later commit: `git add -A` or `git add {name-of-file-or-dir}`
 - Push repository or changes to Github: `git push origin soft-deletes`
@@ -37,6 +37,7 @@ The `dhis2-core` repository contains the following branches.
 
 ### Back-port of fixes to stable branches
 
-
-
+- Check out a stable branch e.g. 2.24 with: `git checkout 2.24`
+- To update the branch later with remote changes: `git fetch`
+- To pick a commit from master, find the commit hash and apply it with: git cherry-pick -m1 {hash}
 
