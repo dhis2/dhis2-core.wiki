@@ -11,6 +11,8 @@ The `dhis2-core` repository contains the following branches.
 
 ## Development workflow
 
+This section covers the regular development workflow. 
+
 1. Create a branch for development work. Feature branches should be created for substantial features. Give the branch a descriptive name, e.g. `soft-data-value-deletes`. Maintenance branches should be created for minor tweaks and cleanup. Give the branch a name on the format {dev-name}-dhis2-core, e.g. `lars-dhis2-core`.
 
 2. Do development work in the respective branch.
