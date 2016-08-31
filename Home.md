@@ -25,12 +25,16 @@ The `dhis2-core` repository contains the following branches.
 
 7. Merge the pull request into master. For feature branches, do a *squash merge*, where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
 
-### Git foo
+### Git useful commands
+
+The following git commands are useful in the regular development workflow.
 
 - View all local branches: `git branch`
 - Pull remote changes into local branch: `git pull`
 - Create local branch e.g. soft-deletes: `git branch soft-deletes`
 - Switch to branch: `git checkout soft-deletes`
+- View local changes to files: `git status`
+- View local code diff: `git diff`
 - Add changes for later commit: `git add -A` or `git add {name-of-file-or-dir}`
 - Push repository or changes to Github: `git push origin soft-deletes`
 - Switch to master branch: `git checkout master`
