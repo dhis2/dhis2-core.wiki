@@ -17,7 +17,7 @@ This section covers the regular development workflow.
 
 2. Do development work in the respective branch.
 
-3. Publish your branch. This can be done by a) pushing your branch into the main dhis2-core branch or b) push it as a separate forked branch under the dhis2 github organization.
+3. Publish your branch. This can be done by a) pushing your branch into the main dhis2-core branch or b) push it as a separate forked branch under your personal account.
 
 4. Open a pull request for your feature or fix. Provide the pull request with a descriptive message.
 
