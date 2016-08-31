@@ -8,6 +8,15 @@ Welcome to the DHIS 2 wiki pages.
 
 3. Publish your branch. This can be done by a) pushing your branch into the main dhis2-core branch or b) push it as a separate forked branch under the dhis2 github organization.
 
-4. Open a pull request for your feature or fix. Give the pull request a descriptive name.
+4. Open a pull request for your feature or fix. Provide the pull request with a descriptive message.
+
+5. Ensure that tests are passing.
+
+6. Optionally, request peer review of your pull request from another core developer.
+
+7. Merge the pull request into master. For feature branches, do a "squash merge", where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
+
+### Back-port of fixes to stable branches
+
 
 
