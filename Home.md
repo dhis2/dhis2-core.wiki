@@ -6,7 +6,7 @@ The `dhis2-core` repository contains the following branches.
 
 - **Master**: The `master` branch represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
 - **Stable release branches**: Each stable release has a stable release branch. The stable release branches are the basis for the regular DHIS 2 releases, such as 2.23, 2.24 and so on. These branches receives bug-fixes and tweaks which are cherry-picked from master. An example of a stable release branch is `2.24`. 
-- **Feature branches**: Feature branches contains individual features. An example of feature branch could be `analytics-identifier-schemes`.
+- **Feature branches**: Feature branches contains individual features. An example of feature branch could be `soft-deletes`.
 - **Maintenance branches**: Maintenance branches is owned by individual developers and contains tweakes and minor fixes. An example of a feature branch could be `lars-dhis2-core`.
 
 ## Development workflow
@@ -24,6 +24,16 @@ The `dhis2-core` repository contains the following branches.
 6. Optionally, request peer review of your pull request from another core developer.
 
 7. Merge the pull request into master. For feature branches, do a *squash merge*, where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
+
+### Git foo
+
+- View all local branches: `git branch`
+- Pull remote changes into local branch: `git pull`
+- Create local branch called soft-deletes: `git branch soft-deletes`
+- Switch to branch: `git checkout soft-deletes`
+- Add changes for later commit: `git add -A` or `git add {name-of-file-or-dir}`
+- Push repository or changes to Github: `git push origin soft-deletes`
+- Switch to master: `git checkout master`
 
 ### Back-port of fixes to stable branches
 
