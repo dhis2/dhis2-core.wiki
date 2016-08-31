@@ -13,6 +13,8 @@ Next, you will want to add a reference to the upstream master, so that changes c
 When you start working on a particular feature, you can create a new topic branch for this with
     git checkout -b myfeature
 
+<MORE LATER>
+
 Perform all of your work for that feature there. When you are ready to commit, you can check the status of which files have changed with 
     git status
 
