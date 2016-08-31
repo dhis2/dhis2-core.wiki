@@ -1,5 +1,12 @@
 Welcome to the DHIS 2 wiki pages.
 
+## Repository structure
+
+The `dhis2-core` repository contains the following branches.
+
+- *Master*: The `master` represents the snapshot / latest development branch. Master receives commits through pull requests from feature branches and maintenance branches.
+
+
 ## Development workflow
 
 1. Create a branch for development work. Feature branches should be created for substantial features. Give the branch a descriptive name, e.g. `soft-data-value-deletes`. Maintenance branches should be created for minor tweaks and cleanup. Give the branch a name on the format {dev-name}-dhis2-core, e.g. `lars-dhis2-core`.
@@ -17,6 +24,7 @@ Welcome to the DHIS 2 wiki pages.
 7. Merge the pull request into master. For feature branches, do a _squash merge_, where a single commit is merged into master representing the entire feature. For maintenance branches you can potentially do an "expanded" commit where each individual commits are merged into master. In that case, ensure that each commit has a descriptive commit message.
 
 ### Back-port of fixes to stable branches
+
 
 
 
