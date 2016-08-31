@@ -39,7 +39,9 @@ The following git commands are useful in the regular development workflow.
 - Push repository or changes to Github: `git push origin soft-deletes`
 - Switch to master branch: `git checkout master`
 
-### Back-port of fixes to stable branches
+### Back-ports to stable branches
+
+This section describes the workflow for back-porting bug-fixes and tweaks to stable branches.
 
 - Check out a stable branch e.g. 2.24 with: `git checkout 2.24`
 - To update the branch later with remote changes: `git fetch`
