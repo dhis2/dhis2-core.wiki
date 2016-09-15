@@ -46,7 +46,8 @@ The following git commands are useful in the regular development workflow.
 This section describes the workflow for back-porting bug-fixes and tweaks to stable branches.
 
 - Check out a stable branch e.g. 2.24 with: `git checkout 2.24`
-- To update the branch later with remote changes: `git fetch`
+- To fetch the branch from remote (only needed once): `git fetch`
+- To update the branch later with remote changes: `git pull`
 - To pick a commit from master, find the commit hash and apply it with: `git cherry-pick -x {hash}`, the hash will look something like `c3c1ede6cfd1f47f30490abfbdca622db1ef6259`. If the given commit is a merge commit you will need to specify which parent is the base, using the `-m{parent-number}` option. Example: `git cherry-pick -x -m1 {hash}`. The `-x` option appends `cherry-picked from ...` to the commit message.
 - To publish the commit to the stable release branch for e.g. 2.24 do: `git push origin 2.24` 
 
