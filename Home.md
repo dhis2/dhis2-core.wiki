@@ -43,7 +43,7 @@ The following git commands are useful in the regular development workflow.
 
 ### Git commit messages
 
-When it is time to commit, supply a descriptive commit message under 70 characters. To add an additional description, supply a line break after the message and then the description. This can be done by using single-quotes and line breaks on the command line, and will look like this:
+When it is time to commit, supply a descriptive commit message with less than 70 characters. To add an additional description, supply a line break after the message and then the description. This can be done by using single-quotes and line breaks on the command line, and will look like this:
 
 ```bash
 git commit -m 'Implemented super fast aggregation
