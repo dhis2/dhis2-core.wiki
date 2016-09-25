@@ -47,7 +47,7 @@ When it is time to commit, supply a descriptive and short commit message. To add
 
 ```bash
 git commit -m 'Implemented super fast aggregation
-> Switched on turbo boost option in database. 
+> Enabled turbo boost switch in database.' 
 ```
 
 ### Back-ports to stable branches
