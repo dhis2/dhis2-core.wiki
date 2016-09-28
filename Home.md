@@ -50,6 +50,14 @@ git commit -m 'Implemented super fast aggregation
 > Enabled turbo boost switch in database.' 
 ```
 
+### Squash commits from command line
+
+After working locally on a branch you might want to squash multiple commits, i.e. combine into one. If you have e.g. two commits that you want combine into one you can do:
+
+<pre>git rebase -i HEAD~2</pre>
+
+On the screen that appears, leave the first line with ```pick``` as it is, then on the second line change ```pick``` to ```squash``` and save. On the next screen, edit your commit message and save. You can now merge your commit to another branch or push to remote.
+
 ### Back-ports to stable branches
 
 This section describes the workflow for back-porting bug-fixes and tweaks to stable branches.
