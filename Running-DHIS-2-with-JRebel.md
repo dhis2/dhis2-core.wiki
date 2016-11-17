@@ -24,7 +24,7 @@ You can run it manually on a module in DHIS 2 like so:
 mvn rebel:generate
 ```
 
-This quickly gets tedious to do for each module, though. Running the build with the `-Pdev` flag takes care of running the rebel plugin for you:
+This quickly gets unmanageable to do for each module, though. Therefore, running the build with the `-Pdev` flag takes care of running the rebel plugin for you:
 ```
 mvn install -Pdev
 ```
