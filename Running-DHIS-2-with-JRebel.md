@@ -34,7 +34,7 @@ mvn intstall -Pdev && cd dhis-web && mvn install -Pdev
 ```
 You can validate that file exists by looking for `/target/classes/rebel.xml` in any of the modules.
 
-### Configure enviroment
+### Configure the environment
 
 In order to run `mvn jetty` with JRebel we need maven itself to run with the JRebel `javaagent`.
 There are many ways to go about doing so, and it's probably painless in certain (Linux?) environments (or when running through Eclipse/IntelliJ). In the case of the author, however, it wasn't trivial to figure out (Mac OS X).
@@ -54,3 +54,29 @@ The jrebel6 artifacts referenced will be found in your JRebel installation. If y
 
 Note also that for IntelliJ + Mac the path will contain spaces (because of the pesky `Application Support` folder). Such paths are not welcome in `MAVEN_OPTS`, and should be avoided. The author solved this issue by directing through symlinks in `/usr/local/bin/xxx.{jar|dylib}`.
 
+Now we are, in principle, ready to run `mvn` with JRebel. To do so:
+
+```
+MAVEN_OPTS="-javaagent:/no/spaces/path/to/jrebel.jar -Xbootclasspath/p:$REBEL_BASE/rebelbase.jar $MAVEN_OPTS"
+mvn jetty:run-war # Or whatever mvn target, really
+```
+
+If everything is set up correctly this will run under the JRebel `javaagent` (you will see a message confirming this).
+
+Now, whenever a `class` file under `target/` is replaced/updated JRebel picks up the changes and reloads the class in the running embedded Jetty instance. Trigger the context reload by performing some action in the app (reload the page, for example) and you will see JRebel reloading the necessary contexts. The reload time is still considerable (20-30 or so seconds on the author's dev machine), but much much faster than re-deploying the application. 
+
+### Fine tuning
+
+One issue with setting the global `MAVEN_OPTS` like described above is that it is then set for all runs of `mvn` in that environment. This is not really a problem, but we don't want or need JRebel to run with our compiles, for example. It's only needed when running the application server.
+
+To avoid this we can the necessary `MAVEN_OPTS` in a separate function scope. This has the handy side effect of being a useful shorthand:
+```
+function rbl {
+  (
+    MAVEN_OPTS="-javaagent:/no/spaces/path/to/jrebel.jar -Xbootclasspath/p:$REBEL_BASE/rebelbase.jar $MAVEN_OPTS"
+    mvn "$0"
+  )
+}
+```
+
+Having the `rbl` function defined allows us to run `rbl jetty:run-war -Pdev` without modifying the environment, meaning subsequent runs of `mvn` will run without the JRebel `javaagent`.
