@@ -20,16 +20,16 @@ In order for JRebel to interoperate with a maven module a `rebel.xml` file is ne
 
 DHIS 2 is set up with the `rebel-maven-plugin` which takes care of this for us. 
 You can run it manually on a module in DHIS 2 like so:
-```
+```sh
 mvn rebel:generate
 ```
 
 This quickly gets unmanageable to do for each module, though. Therefore, running the build with the `-Pdev` flag takes care of running the rebel plugin for you:
-```
+```sh
 mvn install -Pdev
 ```
 Make sure you do this for the web modules too, so starting from the `dhis-2` directory:
-```
+```sh
 mvn install -Pdev && cd dhis-web && mvn install -Pdev
 ```
 You can validate that the file exists by looking for `/target/classes/rebel.xml` in any of the modules.
@@ -44,7 +44,7 @@ The basic requirements are:
 * Ensuring the JRebel `javaagent` is bootstrapped with Maven when needed (when we want it to)
 
 For the first point the configuration looks like this (modification required for your setup):
-```
+```sh
 JREBEL_AGENT=/path/to/jrebel6/jrebel.jar
 JREBEL_LIB=/path/to/jrebel6/lib/libjrebel64.{dylib|so|dll}
 REBEL_BASE=/path/to/some/writable/folder # I use ~/.jrebel
@@ -56,7 +56,7 @@ Note also that for IntelliJ + Mac the path will contain spaces (because of the p
 
 Now we are, in principle, ready to run `mvn` with JRebel. To do so:
 
-```
+```sh
 MAVEN_OPTS="-javaagent:/no/spaces/path/to/jrebel.jar -Xbootclasspath/p:$REBEL_BASE/rebelbase.jar $MAVEN_OPTS"
 mvn jetty:run-war # Or whatever mvn target, really
 ```
@@ -70,7 +70,7 @@ Now, whenever a `class` file under `target/` is replaced/updated JRebel picks up
 One issue with setting the global `MAVEN_OPTS` like described above is that it affects all runs of `mvn` within the environment. This isn't really a big deal, but we don't want or need JRebel to run with our compiles, for example. It's only needed when running the application server.
 
 To avoid this we can plug the necessary `MAVEN_OPTS` in a separate function scope. This has the handy side effect of being a useful shorthand:
-```
+```sh
 function rbl {
   (
     MAVEN_OPTS="-javaagent:/no/spaces/path/to/jrebel.jar -Xbootclasspath/p:$REBEL_BASE/rebelbase.jar $MAVEN_OPTS"
