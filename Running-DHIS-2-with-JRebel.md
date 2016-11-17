@@ -32,7 +32,7 @@ Make sure you do this for the web modules too, so starting from the `dhis-2` dir
 ```
 mvn install -Pdev && cd dhis-web && mvn install -Pdev
 ```
-You can validate that file exists by looking for `/target/classes/rebel.xml` in any of the modules.
+You can validate that the file exists by looking for `/target/classes/rebel.xml` in any of the modules.
 
 ### Configure the environment
 
