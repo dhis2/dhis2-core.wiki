@@ -83,4 +83,4 @@ Having the `rbl` function defined allows us to run `rbl jetty:run-war -Pdev` wit
 
 Another point worth mentioning is about the class reloading. It is mentioned above that JRebel detects changes to the `target` folder. We don't, however, want to deal with manually replacing the class files. Therefore it is wise to set up your IDE to write to target on compiles.
 
-In fact, IntelliJ does this by default for Maven projects, meaning you can change and compile only a single file, which is then picked up by the JRebel `javaagent`.
+In fact, IntelliJ does this by default for Maven projects, meaning you can change and compile only a single file, which is then picked up by the JRebel `javaagent` immediately. Neat!
