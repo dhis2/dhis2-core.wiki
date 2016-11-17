@@ -30,7 +30,7 @@ mvn install -Pdev
 ```
 Make sure you do this for the web modules too, so starting from the `dhis-2` directory:
 ```
-mvn intstall -Pdev && cd dhis-web && mvn install -Pdev
+mvn install -Pdev && cd dhis-web && mvn install -Pdev
 ```
 You can validate that file exists by looking for `/target/classes/rebel.xml` in any of the modules.
 
