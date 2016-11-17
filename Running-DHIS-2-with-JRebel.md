@@ -67,9 +67,9 @@ Now, whenever a `class` file under `target/` is replaced/updated JRebel picks up
 
 ### Fine tuning
 
-One issue with setting the global `MAVEN_OPTS` like described above is that it is then set for all runs of `mvn` in that environment. This is not really a problem, but we don't want or need JRebel to run with our compiles, for example. It's only needed when running the application server.
+One issue with setting the global `MAVEN_OPTS` like described above is that it affects all runs of `mvn` within the environment. This isn't really a big deal, but we don't want or need JRebel to run with our compiles, for example. It's only needed when running the application server.
 
-To avoid this we can the necessary `MAVEN_OPTS` in a separate function scope. This has the handy side effect of being a useful shorthand:
+To avoid this we can plug the necessary `MAVEN_OPTS` in a separate function scope. This has the handy side effect of being a useful shorthand:
 ```
 function rbl {
   (
