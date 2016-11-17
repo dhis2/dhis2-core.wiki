@@ -50,7 +50,7 @@ JREBEL_LIB=/path/to/jrebel6/lib/libjrebel64.{dylib|so|dll}
 REBEL_BASE=/path/to/some/writable/folder # I use ~/.jrebel
 ```
 
-The jrebel6 artifacts referenced will be found in your JRebel installation. If you installed using a plugin it will, for example, reside within the plugin installation directory. 
+The jrebel6 artifacts referenced will be found in your JRebel installation. If you installed using a plugin, for example, it will reside within the plugin installation directory. 
 
 Note also that for IntelliJ + Mac the path will contain spaces (because of the pesky `Application Support` folder). Such paths are not welcome in `MAVEN_OPTS`, and should be avoided. The author solved this issue by directing through symlinks in `/usr/local/bin/xxx.{jar|dylib}`.
 
