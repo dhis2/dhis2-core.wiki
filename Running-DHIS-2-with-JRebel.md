@@ -10,7 +10,7 @@ Also note that this tutorial uses JRebel as a stand-alone, binding directly to t
 
 * The dhis2-core source code
 * A Linux/Unix/macOS environment
-* A JRebel license (for evaluation get a [trial](https://zeroturnaround.com/software/jrebel/trial/) or use [myJrebel](https://my.jrebel.com/) (only personal use!)
+* A JRebel license (for evaluation get a [trial](https://zeroturnaround.com/software/jrebel/trial/) or use [myJrebel](https://my.jrebel.com/))
 * An intallation of JRebel. Could be stand-alone or could be through an IDE (e.g. IntelliJ JRebel plugin), doesn't matter.
 
 ## Steps
