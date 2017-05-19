@@ -65,6 +65,17 @@ If everything is set up correctly this will run under the JRebel `javaagent` (yo
 
 Now, whenever a `class` file under `target/` is replaced/updated JRebel picks up the changes and reloads the class in the running embedded Jetty instance. Trigger the context reload by performing some action in the app (reload the page, for example) and you will see JRebel reloading the necessary contexts. The reload time is still considerable (20-30 or so seconds on the author's dev machine), but much much faster than re-deploying the application. 
 
+### Jrebel with IntelliJ
+If you are using IntelliJ IDE, we can do this from the IDE. Follow these steps:
+1. Install Jrebel plugin in IntelliJ(Preferences -> Plugins -> Browse repositories -> Jrebel for IntelliJ). 
+2. Activate Jrebel(with payed activaion key, trail or activation key from myJrebel).
+3. Activate classes which you want Jrebel to watch. View -> Tool windows -> Jrebel
+4. Run jrel:generate from "Maven Projects" drop out window on the right. It is located in "DHIS Web Portal" -> Plugins -> jrebel -> jrebel:generate. If it does not exist, profiles may be set to "default" instead of dev.
+5. Run install on "DHIS 2" and "DHIS Web Modules Project".
+6. Run "DHIS Web Portal" -> Plugins -> jetty -> "jetty:run-war" (Right click and choose to run with Jrebel)
+
+The Jrebel Execitor should start up. If it does not work check that your environment variables are set correctly.
+
 ### Fine tuning
 
 One issue with setting the global `MAVEN_OPTS` like described above is that it affects all runs of `mvn` within the environment. This isn't really a big deal, but we don't want or need JRebel to run with our compiles, for example. It's only needed when running the application server.
