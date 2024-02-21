@@ -1,0 +1,5 @@
+> [!Important]
+> ### 🔮 Vision
+> Changes or the general direction the feature is likely to take in the future (affecting 🧾: API 🖥️: app) ...
+>
+> 1. ✨ 🧾🖥️ Preferred leader node; a configuration flag to say that if the node is alive it makes itself the leader
