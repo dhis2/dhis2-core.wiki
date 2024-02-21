@@ -1,5 +1,5 @@
 > [!Important]
-> ### 🧞 Vision
+> ### 🔮 Vision
 > Changes or the general direction the feature is likely to take in the future (affecting 🧾: API 🖥️: app) ...
 > 
 > * 🟠 🧾🖥️ Unify the issue `refs` so they always hold UIDs and add "metadata" so the type is either known from the YAML file or computed dynamically as part of the DB query. This is so we can support links to view/edit the conflicting object in the maintenance app
