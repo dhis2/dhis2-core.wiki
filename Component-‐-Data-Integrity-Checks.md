@@ -7,4 +7,5 @@
 > 3. ✨ 🧾 A job that uses the results history to find regressions and notify users
 > 4. ✨ 🧾 A job to run checks periodically based on their costs which can be learned from the new history
 > 5. ✨ 🧾🖥️ An action to _auto-repair_ identified issues - the repair would be a SQL template in the YAML together with a description of what it does. The IDs of the identified issues are the parameters to the template to run the repair. Good examples would be remove trailing spaces from names
+> 6. ✨ 🧾(🖥️) Add CSV download for details
 
