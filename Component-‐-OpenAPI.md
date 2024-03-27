@@ -5,3 +5,4 @@
 > 1. 💭 🧾 the _required_ status is not yet analysed correctly [💬](https://community.dhis2.org/t/api-docs-and-stoplight/57173)
 > 2. 💭 Use _oneOf_ type for `WebMessage.response` (once all subtypes are accessible dependency wise)
 > 3. 💭 🧾 on-the-fly HTML rendering (UI) 
+> 4. 💭 add `@OpenApi.When` annotation to use on declared exceptions to add a description of the reasons 
