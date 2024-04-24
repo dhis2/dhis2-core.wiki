@@ -8,3 +8,5 @@
 > 4. 💭 add `@OpenApi.When` annotation to use on declared exceptions to add a description of the reasons  [#16980](https://github.com/dhis2/dhis2-core/pull/16980)
 > 5. 💭 add annotation to override the type of enums as _string_ with _pattern_ (avoid long lists)
 > 6. 💭 add shared (named) types for date/time patterns?
+> 7. 💭 add `@Summary` annotation
+> 8. (bug?) uid parameter of a get has same description as the endpoint? 
