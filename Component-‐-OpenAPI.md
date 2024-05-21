@@ -10,3 +10,4 @@
 > 6. 💭 add shared (named) types for date/time patterns?
 > 7. 💭 add `@Summary` annotation
 > 8. (bug?) uid parameter of a get has same description as the endpoint? 
+> 9. defaultValue (for primitives) ?
