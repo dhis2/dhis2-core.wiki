@@ -1,5 +1,5 @@
 This page is mainly meant as a overview or presentation around the introduction of formal input validation
-using `@Validation` as introduced by #23754.
+using `@Validation` as introduced by [#23754](https://github.com/dhis2/dhis2-core/pull/23754).
 
 ## Formal Input Validation 
 
@@ -15,15 +15,47 @@ Typical examples
 * set of properties must be defined together, e.g. `cc`+`co` => `coc`
 
 
+
+
 ## What is `@Validation`?
 
-`@Validation` is a declarative Java-API for (a subset of) [JSON-schema](https://json-schema.org/)
+`@Validation` is a declarative Java-API for (a subset of) [JSON-schema-validation](https://json-schema.org/draft/2020-12/json-schema-validation)
 
 :partying_face: we can extract JSON-schema conform JSON and include it in our OpenAPI documentation to inform clients about expectations that is both human and machine readable
 
 It follows: If input is formally wrong, the caller made an avoidable mistake
 => `BadRequestException`
 
+
+
+
+## What extend of [JSON-schema-validation](https://json-schema.org/draft/2020-12/json-schema-validation) is supported?
+
+`@Validation` supports most of the fundamental validations 1:1 
+as far as they make sense in the context of mapping JSON to Java
+
+The [Rules](https://github.com/dhis2/json-tree/blob/main/src/main/java/org/hisp/dhis/jsontree/Validation.java#L113) include
+* `type` (JSON node type)
+* `enum` (JSON equals from a list of options)
+* string: `minLength`, `maxLength`, `pattern`
+* number: `minimum`, `exclusiveMinimum`, `maximum`, `exclusiveMaximum`, `multipleOf`
+* array: `minItems`, `maxItems`, `uniqueItems`
+* object: `minProperties`, `maxProperties`, `required`, `dependentRequired` 
+
+
+Custom validations can be added using `@Validator` implementing `@Validation.Validator`
+
+
+
+## Where does it apply?
+
+* In [#23754](https://github.com/dhis2/dhis2-core/pull/23754) validation from `@Validation` is first added to URL request parameter objects
+* **Opt-in:** by using `record`s that implement `UrlParams`
+* can easily be extended to request bodies (as validation is JSON based)
+
+
+
+## Meta-Annotations
 
 
 
