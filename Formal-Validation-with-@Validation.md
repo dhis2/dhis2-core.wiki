@@ -86,5 +86,18 @@ But: Only supports `record`s to model "objects"
 
 ## Meta-Annotations
 
+Declaration of meta-annotations:
+```java
+  @Retention(RUNTIME)
+  @Validation(minLength = 1, minItems = 1, minProperties = 1)
+  @interface NotEmpty {}
+```
+Usage:
+```java
+record MyParams(@NotEmpty String text) {}
+```
 
+A [test](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java) shows 
+how to re-create common bean annotations.
 
+:bulb: meta-annotations do support parameters (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java#L60))
