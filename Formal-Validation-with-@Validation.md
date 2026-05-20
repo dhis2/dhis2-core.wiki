@@ -141,7 +141,7 @@ record ImportParams(
 ) {}
 ```
 In the service...
-```
+```java
 record Entry(UID coc, @Validation(minimum=0) Number value) {}
 
 void import(ImportParams params) {
@@ -154,8 +154,11 @@ void import(ImportParams params) {
   }
 }
 ```
-Allows to validate thought the same mechanism
+:bulb: allows to validate thought the same mechanism
 while also stream-processing large inputs. 
+
+`elements` and `e` exist in the original input context,
+e.g. we can get the index of each `e` for error handling etcetera
 
 
 
