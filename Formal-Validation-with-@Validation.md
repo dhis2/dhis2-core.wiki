@@ -59,13 +59,15 @@ But `record`s only to model objects
 
 ## Why `@Validation`? (and not bean-validation or alike)
 
-* Uniform validation of URL request parameters and request bodies
-* Validation occurs **on input** (JSON) not Java (which might have lost information or failed to translate masking errors)
-* Uniform API: `@Validation` + `@Validator`
-* Full generic support (e.g. List<@Validation(maxLength=5)String>`
-* Easy to extend and customize: `@Validator` + `@Validation.Validator` + meta-annotations
-* type mapping and validation go hand in hand and behave consistent
+* uniform validation of URL request parameters and request bodies
+* uniform API: `@Validation` + `@Validator`
+* full generic support (e.g. `List<@Validation(maxLength=5)String>`
+* consistent behaviour as validation and type mapping go hand in hand
+* validation occurs **on input** (JSON) not Java (which might have lost information or failed to translate masking errors)
+* easy to extend and customize: `@Validator` + `@Validation.Validator` + meta-annotations
 * low overhead, fail fast/early
+* allows mixing JSON and Java types
+* full control on this critical feature remains in DHIS2 hands
 
 
 
