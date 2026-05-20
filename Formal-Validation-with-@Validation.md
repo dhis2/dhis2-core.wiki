@@ -100,4 +100,27 @@ record MyParams(@NotEmpty String text) {}
 A [test](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java) shows 
 how to re-create common bean annotations.
 
-:bulb: meta-annotations do support parameters (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java#L60))
+:bulb: meta-annotations do support parametrization (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java#L60))
+
+
+## Custom Validators
+
+Use `@Validator` refering to a `Class` implementing `@Validation.Validator`
+
+```java
+record NoKeywordsValidator {
+    @Override
+    public void validate(JsonMixed value, Consumer<Error> addError) {
+      if (!value.isString()) return;
+      if (List.of("select", "delete").stream().anyMatch(keyword -> value.text().contains(keyword)))
+        addError.accept(Error.of(Rule.CUSTOM, value, "Value contains keyword %s", value.text()));
+    }
+}
+```
+Usage:
+```java
+record QueryParams(
+  @Validator(NoKeywordsValidator.class) String query) {}
+```
+
+:bulb: validators do support parametrization (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationRegExPatternTest.java))
