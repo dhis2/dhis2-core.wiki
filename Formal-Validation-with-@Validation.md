@@ -184,4 +184,6 @@ e.g. we can get the index of each `e` for error handling etcetera
 
 ## Q&A
 
-* use of meta-annotations
+* use of meta-annotations?
+* include first error (clarity) or all errors (completeness) in `message`?
+* any particular JSON structure for machine readable errors list?
