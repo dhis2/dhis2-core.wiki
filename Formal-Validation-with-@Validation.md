@@ -182,7 +182,7 @@ e.g. we can get the index of each `e` for error handling etcetera
 * full control on this critical feature remains in DHIS2 hands
 
 
-## Q&A
+## Open Questions
 
 * use of meta-annotations?
 * include first error (clarity) or all errors (completeness) in `message`?
