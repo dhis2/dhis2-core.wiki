@@ -53,6 +53,21 @@ Custom validations can be added using `@Validator` implementing `@Validation.Val
 * **Opt-in:** by using `record`s that implement `UrlParams`
 * can easily be extended to request bodies (as validation is JSON based)
 
+But `record`s only to model objects
+
+
+
+## Why `@Validation`? (and not bean-validation or alike)
+
+* Uniform validation of URL request parameters and request bodies
+* Validation occurs **on input** (JSON) not Java (which might have lost information or failed to translate masking errors)
+* Uniform API: `@Validation` + `@Validator`
+* Full generic support (e.g. List<@Validation(maxLength=5)String>`
+* Easy to extend and customize: `@Validator` + `@Validation.Validator` + meta-annotations
+* type mapping and validation go hand in hand and behave consistent
+* low overhead, fail fast/early
+
+
 
 
 ## Meta-Annotations
