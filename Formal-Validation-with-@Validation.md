@@ -92,21 +92,6 @@ record Outer(
 :+1: Can be nested as deep as needed
 
 
-## Why `@Validation`? (and not bean-validation or alike)
-
-* uniform validation of URL request parameters and request bodies
-* uniform API: `@Validation` + `@Validator`
-* full generic support (e.g. `List<@Validation(maxLength=5)String>`
-* consistent behaviour as validation and type mapping go hand in hand
-* validation occurs **on input** (JSON) not Java (which might have lost information or failed to translate masking errors)
-* easy to extend and customize: `@Validator` + `@Validation.Validator` + meta-annotations
-* low overhead, fail fast/early
-* allows mixing JSON and Java types
-* full control on this critical feature remains in DHIS2 hands
-
-
-
-
 ## Meta-Annotations
 
 Declaration of meta-annotations:
@@ -183,6 +168,18 @@ while also stream-processing large inputs.
 `elements` and `e` exist in the original input context,
 e.g. we can get the index of each `e` for error handling etcetera
 
+
+## Why `@Validation`? (and not bean-validation or alike)
+
+* uniform validation of URL request parameters and request bodies
+* uniform API: `@Validation` + `@Validator`
+* full generic support (e.g. `List<@Validation(maxLength=5)String>`
+* consistent behaviour as validation and type mapping go hand in hand
+* validation occurs **on input** (JSON) not Java (which might have lost information or failed to translate masking errors)
+* easy to extend and customize: `@Validator` + `@Validation.Validator` + meta-annotations
+* low overhead, fail fast/early
+* allows mixing JSON and Java types
+* full control on this critical feature remains in DHIS2 hands
 
 
 ## Q&A
