@@ -53,7 +53,19 @@ Custom validations can be added using `@Validator` implementing `@Validation.Val
 * **Opt-in:** by using `record`s that implement `UrlParams`
 * can easily be extended to request bodies (as validation is JSON based)
 
-But `record`s only to model objects
+Examlple [MinMaxDataElementParams](https://github.com/dhis2/dhis2-core/blob/bc13ed7b92e27f7dd4e5af5ac46ab10d9bd4a0b9/dhis-2/dhis-api/src/main/java/org/hisp/dhis/minmax/MinMaxDataElementParams.java
+)
+```java
+record MinMaxDataElementParams(
+    List<String> fields, List<String> filters, @Collapsed PagedParams paged) 
+    implements UrlParams {
+
+  public static final MinMaxDataElementParams DEFAULT =
+      new MinMaxDataElementParams(List.of(), List.of(), PagedParams.DEFAULT);
+}
+```
+
+But: Only supports `record`s to model "objects"
 
 
 
