@@ -124,3 +124,41 @@ record QueryParams(
 ```
 
 :bulb: validators do support parametrization (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationRegExPatternTest.java))
+
+
+## Validation & Mapping `to` Java
+
+* JSON + Java types can be mixed
+* allows "delayed" validation
+
+```java
+record ImportParams(
+  // header
+  UID de,
+  UID ou,
+  // body/data
+  JsonArray elements
+) {}
+```
+In the service...
+```
+record Entry(UID coc, @Validation(minimum=0) Number value) {}
+
+void import(ImportParams params) {
+  params.elements.forEach(e -> {
+    // validate
+    e.validate(Entry.class);
+    // map
+    Entry entry = e.to(Entry.class));
+    // ...
+  }
+}
+```
+Allows to validate thought the same mechanism
+while also stream-processing large inputs. 
+
+
+
+## Q&A
+
+* use of meta-annotations
