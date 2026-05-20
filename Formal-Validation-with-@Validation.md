@@ -69,6 +69,29 @@ But: Only supports `record`s to model "objects"
 
 
 
+## Object-composition with `@Collapsed`
+
+`@Collapsed` is like an _include_ for nested `record`s
+
+```java
+record Outer(
+  String name,
+  @Collapsed Inner inner) {}
+record Inner(int page, int pageSize) {}
+```
+Is eqivalent to
+
+```java
+record Outer(
+  String name,
+  int page, 
+  int pageSize) {}
+```
+:bulb: allows equivalent of multiple inheritance
+
+:+1: Can be nested as deep as needed
+
+
 ## Why `@Validation`? (and not bean-validation or alike)
 
 * uniform validation of URL request parameters and request bodies
