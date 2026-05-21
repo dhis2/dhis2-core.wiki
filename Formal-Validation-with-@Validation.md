@@ -105,8 +105,7 @@ Usage:
 record MyParams(@NotEmpty String text) {}
 ```
 
-A [test](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java) shows 
-how to re-create common bean annotations.
+A [test](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java) example of how to re-create common bean annotations.
 
 :bulb: meta-annotations do support parametrization (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/validation/JsonValidationMetaTest.java#L60))
 
@@ -180,7 +179,26 @@ e.g. we can get the index of each `e` for error handling etcetera
 * low overhead, fail fast/early
 * allows mixing JSON and Java types
 * full control on this critical feature remains in DHIS2 hands
+  * => options (like direct integration of complex URL parameters)
 
+
+## Complex URL parameters
+
+JSON in the URL [JURL](https://github.com/dhis2/json-tree/blob/main/JURL.md) can be used
+for URL request parameters to seamlessly and effortlessly 
+work with URL request parameters that are more complex than a simple value.
+
+:bulb: Instead of inventing use-case specific mini languages like those
+for `filter` or `fields` we can use JURL (see [example](https://github.com/dhis2/json-tree/blob/main/src/test/java/org/hisp/dhis/jsontree/JurlTest.java#L226))
+
+To illustrate the idea:
+```
+filter=name,id,dataElement[id,name],orgUnits::size
+```
+in JURL
+```
+filter=(name,id,(dataElements:(id,name)),(orgUnits:size))
+```
 
 ## Open Questions
 
